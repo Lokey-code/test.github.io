@@ -3,8 +3,8 @@
  "short_name": "Shreya",
  "start_url": ".",
  "display": "standalone",
- "background_color": "#b4bbc0",
- "theme_color": "#b4bbc0",
+ "background_color": "#2a1b12",
+ "theme_color": "#2a1b12",
  "icons": [
   {
    "src": "icon-192.png",

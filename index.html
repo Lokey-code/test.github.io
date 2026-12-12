@@ -6,7 +6,7 @@
 <title>A letter for Shreya</title>
 <meta name="description" content="A little letter, sealed just for you.">
 <meta name="robots" content="noindex,nofollow">
-<meta name="theme-color" content="#b4bbc0">
+<meta name="theme-color" content="#2a1b12">
 <meta property="og:type" content="website">
 <meta property="og:title" content="A letter for Shreya 💌">
 <meta property="og:description" content="Sealed with love. Tap to open.">
@@ -38,13 +38,14 @@
 :root{--hand:"Dancing Script","Segoe Script",cursive;--script:"Mrs Saint Delafield","Dancing Script",cursive}
 *{box-sizing:border-box;margin:0}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
-body{background:var(--desk2);font-family:var(--hand);color:var(--ink);-webkit-font-smoothing:antialiased}
+body{background:#ede4d8;font-family:var(--hand);color:var(--ink);-webkit-font-smoothing:antialiased}
 #track{position:relative}
-.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:grid;place-items:center;background:radial-gradient(120% 90% at 50% 40%,var(--desk),var(--desk2))}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:grid;place-items:center;background:var(--grain),radial-gradient(85% 70% at 22% 18%,rgba(255,252,245,.9),transparent 65%),radial-gradient(90% 80% at 82% 85%,rgba(225,205,190,.45),transparent 65%),linear-gradient(155deg,#f6f0e8 0%,#ede4d8 52%,#e7dcd0 100%)}
+
 .stage>*{grid-area:1/1}
 .envelope{position:relative;width:min(84vw,480px);aspect-ratio:3/2;will-change:transform;animation:arrive 1.3s cubic-bezier(.2,.7,.2,1) both;cursor:pointer}
 @keyframes arrive{from{opacity:0;transform:translateY(28px) rotate(-1.5deg)}to{opacity:1;transform:none}}
-.env-back{position:absolute;inset:0;background:repeating-linear-gradient(135deg,transparent 0 5px,rgba(45,65,120,.13) 5px 6px),var(--grain),var(--env2);border-radius:3px;box-shadow:0 30px 60px -20px rgba(0,0,0,.5)}
+.env-back{position:absolute;inset:0;background:repeating-linear-gradient(135deg,transparent 0 5px,rgba(45,65,120,.13) 5px 6px),var(--grain),var(--env2);border-radius:3px;box-shadow:0 24px 48px -18px rgba(65,45,25,.26),0 4px 12px -4px rgba(65,45,25,.12)}
 .env-front{position:absolute;inset:0;border-radius:3px;clip-path:polygon(0 0,50% 58%,100% 0,100% 100%,0 100%);
   background:linear-gradient(to top right,transparent 49.5%,rgba(0,0,0,.1) 50%,transparent 51%) left/50% 100% no-repeat,
   linear-gradient(to top left,transparent 49.5%,rgba(0,0,0,.1) 50%,transparent 51%) right/50% 100% no-repeat,var(--grain),var(--env)}
@@ -71,7 +72,7 @@ body{background:var(--desk2);font-family:var(--hand);color:var(--ink);-webkit-fo
 .pn.t{top:0;transform-origin:bottom}
 .pn.b{top:66.66%;transform-origin:top;--bp:calc(var(--sh) * -2 / 3)}
 .sheet{position:relative;visibility:hidden;will-change:transform;background:var(--pbg);
-  box-shadow:0 0 0 .5px rgba(90,65,30,.28),0 1px 0 rgba(255,255,255,.5) inset,inset 0 0 40px rgba(140,100,45,.16),0 24px 50px -18px rgba(0,0,0,.5),0 2px 6px rgba(0,0,0,.2);
+  box-shadow:0 0 0 .5px rgba(90,65,30,.28),0 1px 0 rgba(255,255,255,.5) inset,inset 0 0 40px rgba(140,100,45,.16),0 22px 44px -16px rgba(65,45,25,.24),0 2px 6px rgba(65,45,25,.1);
   border-radius:2px;padding:clamp(28px,7vw,56px) clamp(24px,6vw,52px);display:flex;flex-direction:column;justify-content:center}
 .sheet p{font-family:var(--hand);font-size:clamp(22px,5.8vw,28px);line-height:34px}
 .ln{display:block;white-space:nowrap;width:max-content;color:var(--ink);text-shadow:0 0 .6px rgba(25,35,70,.5);transform-origin:0 70%;transition:color 3.5s ease}
@@ -85,11 +86,11 @@ body{background:var(--desk2);font-family:var(--hand);color:var(--ink);-webkit-fo
 .sheet .swoosh{display:block;width:100%;height:16px;overflow:visible;margin-top:-6px}
 .sheet .swoosh path{fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1}
 .sheet .seal{position:static;margin:26px 0 0 auto;animation:none;filter:none;background:var(--sealbg);border-radius:50%;box-shadow:0 3px 8px rgba(0,0,0,.4);display:grid;place-items:center;color:#e9c9ce;font-size:20px}
-.snd{position:absolute;top:calc(14px + env(safe-area-inset-top,0px));right:12px;z-index:6;width:44px;height:44px;border:0;background:none;color:var(--faded);display:grid;place-items:center;cursor:pointer;opacity:.85;-webkit-tap-highlight-color:transparent}
+.snd{position:absolute;top:calc(14px + env(safe-area-inset-top,0px));right:12px;z-index:6;width:44px;height:44px;border:0;background:none;color:#5c4e43;display:grid;place-items:center;cursor:pointer;opacity:.75;-webkit-tap-highlight-color:transparent}
 .snd svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .snd .x{display:none}.snd.off .x{display:block}.snd.off .wave{display:none}
-.hint{align-self:end;justify-self:center;margin-bottom:calc(22px + env(safe-area-inset-bottom,0px));color:var(--faded);font-size:20px;text-align:center;transition:opacity .5s;pointer-events:none;z-index:5}
-.hint i{display:block;width:1px;height:26px;margin:8px auto 0;background:var(--faded);transform-origin:top;animation:drip 2s ease-in-out infinite}
+.hint{align-self:end;justify-self:center;margin-bottom:calc(22px + env(safe-area-inset-bottom,0px));color:#5c4e43;font-size:20px;text-align:center;transition:opacity .5s;pointer-events:none;z-index:5}
+.hint i{display:block;width:1px;height:26px;margin:8px auto 0;background:#5c4e43;transform-origin:top;animation:drip 2s ease-in-out infinite}
 @keyframes drip{0%{transform:scaleY(0)}60%{transform:scaleY(1);opacity:1}100%{transform:scaleY(1);opacity:0}}
 @media (prefers-reduced-motion:reduce){.hint i,.seal,.envelope{animation:none}}
 </style>
@@ -111,10 +112,13 @@ body{background:var(--desk2);font-family:var(--hand);color:var(--ink);-webkit-fo
 var TO = "For Shreya";
 var PAGES = [
   { greet: "My dearest Shreya,", body: ["I wanted to write to you the old way, with slow words and no notifications, because you deserve something that takes its time."] },
-  { body: ["I love the small things about you: the way you laugh before you finish the joke, and the way you notice what everyone else walks past."] },
-  { body: ["Somewhere between our first hello and today, ordinary days started feeling like little celebrations. I never want to get used to that."] },
+  { body: ["You are one of the fav things that happened to me this year. I'm so grateful for you, Baby!. I'm being honest, I never thought that some day I would feel this way about anyone."] },
+  { body: ["I look forward to your text, your videos, your sexy pics, your rants and obiviously gossip. I know I goof up a lot and maybe irritate you sometimes but sorry I come with whole package."] },
+  { body: ["I can say freely that at this point of time, I desire your touch , it calms me down, even if we are just holding hands. Sometimes at night I wish I could just sleep in your arms and rant about my day and listen to you and yes also grab your ass."] },
+  { body: ["I know I'm not perfect but I'm trying my best to be the person you need. Thanks for understanding me and my insecure self."] },
   { big: "Thank you for being exactly you.", body: ["Every page of this could say the same thing, so I will keep it short."] },
   { body: ["Always yours,"], sign: "Aditya", seal: true }
+
 ];
 
 var $ = function(id){ return document.getElementById(id); };
