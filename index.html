@@ -256,7 +256,6 @@ function play(name, off, dur){
   }
   else if (name === "stamp"){
     thump(at, 110, 38, .3, .85); noise(at, .12, "lowpass", 700, 250, .5, .002); noise(at + .02, .08, "bandpass", 900, 500, .2, .01, 2);
-    [1046.5, 1318.5, 1568, 2093].forEach(function(fr, k){ bell(at + .3 + k * .16, fr, .07); });
   }
 }
 sndBtn.addEventListener("click", function(ev){
@@ -267,10 +266,37 @@ sndBtn.addEventListener("click", function(ev){
 });
 ["click", "touchend", "keydown"].forEach(function(ev){ addEventListener(ev, initAudio, { passive: true }); });
 
+/* ---------- narration: your own recordings, narration/1.mp3, 2.mp3 ... one per page ---------- */
+var narr = [], narrSrc = null, NDIR = "narration/", NEXT = [".mp3", ".m4a", ".mp4", ".wav", ".ogg", ".webm"], narrLoaded = false;
+function loadNarr(){
+  if (!ac || narrLoaded) return; narrLoaded = true;
+  S.forEach(function(o, i){
+    (function tryExt(k){
+      if (k >= NEXT.length) return;
+      fetch(NDIR + (i + 1) + NEXT[k]).then(function(r){ if (!r.ok) throw 0; return r.arrayBuffer(); })
+        .then(function(ab){ return new Promise(function(res, rej){ ac.decodeAudioData(ab, res, rej); }); })
+        .then(function(buf){ narr[i] = buf; })
+        .catch(function(){ tryExt(k + 1); });
+    })(0);
+  });
+}
+function stopNarr(){
+  if (!narrSrc) return;
+  try { narrSrc.g.gain.setTargetAtTime(0, ac.currentTime, .06); narrSrc.s.stop(ac.currentTime + .4); } catch (e) {}
+  narrSrc = null;
+}
+function playNarr(i){
+  stopNarr();
+  if (!ac || !narr[i] || ac.state !== "running") return 0;
+  var s = ac.createBufferSource(), g = ac.createGain();
+  s.buffer = narr[i]; g.gain.value = 1; s.connect(g); g.connect(master); s.start(ac.currentTime + .08);
+  narrSrc = { s: s, g: g }; return narr[i].duration;
+}
+
 var T = 0, t0 = 0, opening = false, opened = false, rv0 = 0;
 function openIt(){
   if (opening) return; opening = true;
-  initAudio(); seal.classList.add("go"); hint.style.opacity = 0;
+  initAudio(); loadNarr(); seal.classList.add("go"); hint.style.opacity = 0;
   play("crack", 0); play("whoosh", .35); play("slide", .95); play("unfold", 2.85); play("unfold", 3.1); play("flop", .9); t0 = performance.now();
   requestAnimationFrame(anim);
 }
@@ -333,8 +359,9 @@ function startWrite(o){
   if (o.started) return;
   if (!o.laid) layoutSheet(o);
   o.started = true; o.t0 = performance.now(); o.prog = 0;
-  o.dur = reduced ? 1 : Math.min(4600, Math.max(o.sw ? 2200 : 1400, o.tot * 30));
-  writing.push(o); play("scratch", 0, o.dur / 1000);
+  var nd = playNarr(S.indexOf(o));
+  o.dur = reduced ? 1 : nd ? nd * 1000 : Math.min(4600, Math.max(o.sw ? 2200 : 1400, o.tot * 30));
+  writing.push(o); if (!nd) play("scratch", 0, o.dur / 1000);
   if (!wrun){ wrun = true; requestAnimationFrame(wtick); }
 }
 function wtick(now){
@@ -361,7 +388,7 @@ function render(s){
     var el = o2.el, depth = 0, rise = e[i], tr;
     if (i > 0 && rise === 0){ if (!o2.hid){ el.style.visibility = "hidden"; o2.hid = true; } o2.snd = 0; return; }
     o2.hid = false;
-    if (i > 0 && rise > .08 && !o2.snd){ o2.snd = 1; var nw = performance.now(); if (nw - lastTurn > 180){ lastTurn = nw; play("turn", 0); } } else if (rise < .02) o2.snd = 0;
+    if (i > 0 && rise > .08 && !o2.snd){ o2.snd = 1; var nw = performance.now(); if (nw - lastTurn > 180){ lastTurn = nw; if (i < N - 1) play("turn", 0); } } else if (rise < .02) o2.snd = 0;
     for (var j = i + 1; j < N; j++) depth += e[j];
     if (i === 0){
       tr = "rotate(" + (o2.tilt * .5).toFixed(2) + "deg)";
